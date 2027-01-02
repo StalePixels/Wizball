@@ -88,6 +88,10 @@ void *orig_read(void *req)
     uint16_t left = q->len, off = q->off, n;
     uint8_t page = q->page;
 
+#if defined(CFG_SNAPSHOTS) && defined(CFG_OPTIONAL)
+    if (!map->size)
+        return RESULT(SPO_READ);
+#endif
 #ifdef CFG_SNAPSHOTS
     if (orig_files[q->file].page)
         return RESULT(snapshot_read(q));

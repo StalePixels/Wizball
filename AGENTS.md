@@ -67,10 +67,15 @@ finished PNGs. Masks and palettes are tracked.
 - `gfx/pictures.json` has the tables of the pictures and the data.
   `tools/pack.py` writes `src/disk/pics.h` and `src/disk/regions.h` from it.
   `gfx/README.md` describes the tables, the masks and `tools/masks.py`.
+- `gfx/own/` has data of our own, for `own_load`. `make` writes the numbers of its files in
+  `src/disk/own.h`.
+- `spooge.py lib add` of SPO/OGE adds library functions: the original's memory, `own_load`,
+  file calls without the ROM, the original's time, a menu before the game and a text reader. SPO/OGE's `docs/library.md` describes
+  them, and the tools `dis.py`, `z80.h` and `leaks.py`.
 - `spooge.mk` has the build rules for all of these. The `Makefile` includes it.
 
-Do not edit `src/config.h`, `src/disk/pics.h` or `src/disk/regions.h`: `make`
-writes them. A change to the tables can change the numbers in them.
+Do not edit `src/config.h`, `src/disk/pics.h`, `src/disk/regions.h` or `src/disk/own.h`:
+`make` writes them. A change to the tables can change the numbers in them.
 
 The pages `boot` (40) and `disk` (41) run at 0xC000. Main memory calls them with
 `sp_far8` and `sp_far8_ptr`, and a request or a file name for them is in main

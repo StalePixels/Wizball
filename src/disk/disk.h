@@ -21,7 +21,7 @@
 /* --- the original files ----------------------------------------------------
  *
  * Both are in main memory, with an entry for each [file] of game.cfg, in its
- * order from 0. boot_run opens every file.
+ * order from 0. boot_run opens every file, except an optional one that is not there.
  *
  * The bytes of a .z80 are its unpacked memory: at 48K the RAM from 0x4000 on,
  * at 128K bank n at n * 16384. boot_run puts them in the pages that game.cfg
@@ -37,11 +37,15 @@ typedef struct {
     uint8_t page;               /* a .z80: the first page of its memory. 0: another file */
     uint8_t pages;              /* 6 or 16 */
 #endif
+#ifdef CFG_OPTIONAL
+    uint8_t optional;           /* 1: with no WiFi, the game starts without it */
+#endif
 } orig_file_t;
 
 extern const orig_file_t orig_files[CFG_FILES];
 
-/* orig_maps[n].size is the size of open file n, a .z80 as it is on the card. */
+/* orig_maps[n].size is the size of open file n, a .z80 as it is on the card. It is 0
+ * when an optional file is not there; every read of it is then SPO_READ. */
 extern sp_file_map_t orig_maps[CFG_FILES];
 
 /* --- data ------------------------------------------------------------------

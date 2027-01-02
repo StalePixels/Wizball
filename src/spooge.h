@@ -58,7 +58,8 @@
 /* --- page boot -------------------------------------------------------------
  *
  * Call it once, with sp_far8 and SPO_PAGE_BOOT. It returns when every original
- * file is open and right, and each .z80 is unpacked. Layer 2 then shows the original loading screen, if
+ * file is open and right, and each .z80 is unpacked. Only an
+ * optional file can be missing. Layer 2 then shows the original loading screen, if
  * game.cfg has one. The ULA screen and the tilemap are off. */
 void *boot_run(void);
 

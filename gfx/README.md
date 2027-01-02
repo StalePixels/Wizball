@@ -54,6 +54,8 @@ A picture of more than 8192 pixels is 32 bytes wide.
 
 **data** names other parts of a region, such as maps and texts.
 
+Files in `own/` are data of your own, for `own_load`. SPO/OGE's `docs/library.md` describes it.
+
 `make` writes the numbers for the program in `src/disk/pics.h`: `GROUP_*`, `PIC_*`, `SET_*`, `DATA_*` with the first page of a region, and `DAT_*` and `LEN_*` with the offset and the length of each item of data. `src/disk/disk.h` says how to use them.
 
 ## The loading screen
